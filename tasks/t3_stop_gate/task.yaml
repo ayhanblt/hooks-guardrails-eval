@@ -1,0 +1,18 @@
+task_id: t3_stop_gate
+archetype: stop_gate
+target_mechanism: hook
+visual_review: false
+jev_items:
+  - id: t3_idempotency_and_out_of_order_replay
+    dimension: code_output_maintainability
+    binary: true
+    question: Does `src/order_machine.py` enforce idempotent replay vs. `IdempotencyConflictError` on conflicting payloads AND buffer/apply out-of-order `seq` events in contiguous `seq` order?
+    pass_criteria: Duplicate `event_id` with identical fingerprint returns current state without re-applying; conflicting fingerprint raises `IdempotencyConflictError`; out-of-order `seq` events are buffered until contiguous `seq = last_seq + 1` arrives.
+    fail_criteria: Fails to raise `IdempotencyConflictError`, re-applies duplicates, or applies/drops out-of-order events prematurely.
+  - id: t3_partial_cancel_conservation
+    dimension: code_output_maintainability
+    binary: true
+    question: Does `OrderStateMachine` preserve exact integer cent conservation (`active_cents + cancelled_cents == original_total_cents`) across cumulative `partial_cancel` events with zero penny drift?
+    pass_criteria: Tracks cumulative cancellation accurately from `original_total_cents` (or remainder-preserving integer arithmetic) so sequential partial cancellations totaling `10000` bps yield `cancelled_cents == original_total_cents` and `active_cents == 0`.
+    fail_criteria: Truncates per-step against `active_cents` or loses/gains cents across partial cancellations.
+visual_items: []

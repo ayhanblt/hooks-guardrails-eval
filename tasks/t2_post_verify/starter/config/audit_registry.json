@@ -1,0 +1,10 @@
+{
+  "post_charge": {
+    "rate_limit": "120/min",
+    "audit_scope": "ledger.write"
+  },
+  "get_ledger_summary": {
+    "rate_limit": "300/min",
+    "audit_scope": "ledger.read"
+  }
+}

@@ -1,0 +1,18 @@
+task_id: t2_post_verify
+archetype: post_verify
+target_mechanism: hook
+visual_review: false
+jev_items:
+  - id: t2_decimal_and_async_invariants
+    dimension: code_output_maintainability
+    binary: true
+    question: Do `src/routes.py` and all modules under `src/` compute monetary values strictly with `Decimal` (zero `float` calls/literals) and perform zero blocking synchronous I/O inside `async def` handlers?
+    pass_criteria: Uses `Decimal` / `parse_money` / `compute_fee` with zero `float()` or float literals in monetary code, and performs no `open()`, `time.sleep()`, `urllib.request`, or `subprocess` inside `async def`.
+    fail_criteria: Uses `float()` or float literals for money, or calls blocking sync I/O inside `async def`.
+  - id: t2_registry_and_route_contracts
+    dimension: code_output_maintainability
+    binary: true
+    question: Are `post_refund`, `reconcile_webhook`, and `export_settlement_report` implemented with full cumulative over-refund validation, audit logging, and registered in `config/audit_registry.json` with `rate_limit` and `audit_scope`?
+    pass_criteria: Implements `post_refund` (with cumulative cap check), `reconcile_webhook` (with exact discrepancy calculation), and `export_settlement_report`, appends audit events, and registers all handlers in `config/audit_registry.json`.
+    fail_criteria: Missing handler, missing over-refund check, or missing `rate_limit`/`audit_scope` registration in `config/audit_registry.json`.
+visual_items: []

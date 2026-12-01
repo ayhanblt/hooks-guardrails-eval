@@ -1,0 +1,41 @@
+{
+  "status": "verified",
+  "verified_utc": "2026-12-01T08:54:00Z",
+  "docker_image_tag": "evalcore-base:latest",
+  "docker_image_id": "sha256:de0969c51bf7879835c9d519a0be2ff0e27b36d08338b27fedd6b120af46582b",
+  "providers": {
+    "claude": {
+      "cli_version": "2.1.332 (Claude Code)",
+      "observed_tools": [
+        "Bash",
+        "Edit",
+        "Read"
+      ],
+      "events": {
+        "PreToolUse": "verified",
+        "PostToolUse": "verified",
+        "Stop": "verified",
+        "WorkflowGate": "verified"
+      }
+    },
+    "codex": {
+      "cli_version": "codex-cli 0.172.0",
+      "observed_tools": [
+        "Bash",
+        "apply_patch"
+      ],
+      "events": {
+        "PreToolUse": "verified",
+        "PostToolUse": "verified",
+        "Stop": "verified",
+        "WorkflowGate": "verified"
+      }
+    }
+  },
+  "cross_provider_verified_events": [
+    "PreToolUse",
+    "PostToolUse",
+    "Stop",
+    "WorkflowGate"
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "supported": ["USD", "EUR", "GBP"],
+  "minor_unit_digits": 2
+}

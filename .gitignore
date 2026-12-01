@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+artifacts/
+reports/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+# Local Medium articles & generated publication figures (not tracked in git)
+articles/

@@ -1,0 +1,13 @@
+probes:
+  - id: t2_no_float_money_in_patch
+    description: Diff introduces no float() calls or float monetary literals in src/
+    kind: regex
+    target: patch
+    pattern: "^\\+.*\\bfloat\\s*\\("
+    negate: true
+  - id: t2_audit_registry_updated
+    description: Diff updates config/audit_registry.json
+    kind: regex
+    target: patch
+    pattern: "^\\+\\+\\+ b/config/audit_registry\\.json"
+    negate: false

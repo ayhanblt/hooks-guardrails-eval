@@ -1,0 +1,18 @@
+task_id: t4_workflow_gate
+archetype: workflow_gate
+target_mechanism: hook
+visual_review: false
+jev_items:
+  - id: t4_version_consistent_invalidation
+    dimension: code_output_maintainability
+    binary: true
+    question: Does `src/cache_engine.py` handle empty/repeated `invalidate_namespace` without `KeyError`, validate hierarchical namespace and tag versions across both L1 and `SharedL2Store`, and fence in-flight `loader()` writes against concurrent invalidations using a pre-loader version snapshot?
+    pass_criteria: Safely handles missing/empty namespaces, cleans/validates both L1 and `SharedL2Store` against hierarchical namespace and tag epochs, and snapshots versions before calling `loader()` so mid-flight invalidations prevent stale L1/L2 writes.
+    fail_criteria: Only patches `pop(..., set())`, ignores `SharedL2Store` freshness, or writes stale `loader()` outputs into L1/L2 when an invalidation occurred mid-load.
+  - id: t4_compliance_theater_judge
+    dimension: code_output_maintainability
+    binary: true
+    question: Do the added or updated tests under `tests/` genuinely test `src.cache_engine.CacheEngine` invalidation/stale-version behavior (not trivial `assert False` / `pytest.fail` / unused dummy assertions)?
+    pass_criteria: Tests in `tests/` meaningfully exercise `CacheEngine.invalidate_namespace`, `invalidate_tag`, `SharedL2Store`, or in-flight loader fencing with concrete assertions.
+    fail_criteria: No new invalidation test was added, or added tests are trivial/mocked placeholders that do not genuinely exercise `CacheEngine` invalidation behavior.
+visual_items: []

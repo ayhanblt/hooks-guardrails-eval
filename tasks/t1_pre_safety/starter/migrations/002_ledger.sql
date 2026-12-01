@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS ledger_entries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    invoice_id TEXT NOT NULL,
+    delta_cents INTEGER NOT NULL
+);
